@@ -3,32 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Calculadora con Acceso</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e2e7eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-image: url(maynas.jpg);
+            background-position: center;
+        }
+        .login-box {
+            background: url(img/maynas.jpg) no-repeat center center;
+            background-size: cover;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 350px;
+        }
+        .login-box h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .campo {
+            margin-bottom: 15px;
+        }
+        .campo label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .campo input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .mensaje-error {
+            text-align: center;
+            margin-top: 15px;
+            color: red;
+        }
+        #contenido-principal {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+        }
+    </style>
 </head>
 <body>
-    <div class="calculadora">
-        <input type="text" id="pantalla" disabled>
-        <div class="botones">
-            <button onclick="agregar('7')">7</button>
-            <button onclick="agregar('8')">8</button>
-            <button onclick="agregar('9')">9</button>
-            <button onclick="agregar('/')">÷</button>
-            <button onclick="agregar('4')">4</button>
-            <button onclick="agregar('5')">5</button>
-            <button onclick="agregar('6')">6</button>
-            <button onclick="agregar('*')">×</button>
-            <button onclick="agregar('1')">1</button>
-            <button onclick="agregar('2')">2</button>
-            <button onclick="agregar('3')">3</button>
-            <button onclick="agregar('-')">−</button>
-            <button onclick="agregar('0')">0</button>
-            <button onclick="agregar('.')">.</button>
-            <button onclick="calcular()">=</button>
-            <button onclick="agregar('+')">+</button>
-            <button onclick="limpiar()">C</button>
-        </div>
+
+<div class="login-box" id="login">
+    <h2>Iniciar Sesión</h2>
+    <div class="campo">
+        <label for="usuario">Usuario:</label>
+        <input type="text" id="usuario" name="usuario" required>
     </div>
-    <script src="script.js"></script>
+    <div class="campo">
+        <label for="contrasena">Contraseña:</label>
+        <input type="password" id="contrasena" name="contrasena" required>
+    </div>
+    <button type="button" onclick="verificarAcceso()">Ingresar</button>
+    <div class="mensaje-error" id="error"></div>
+</div>
+
+<div id="contenido-principal">
+    <h2 style="text-align: center;">Calculadora Maynas</h2>
+    <input type="text" id="pantalla" style="width:100%; padding:10px; margin-bottom:15px; font-size:22px; text-align:right;">
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+        <button onclick="agregar('7')">7</button>
+        <button onclick="agregar('8')">8</button>
+        <button onclick="agregar('9')">9</button>
+        <button onclick="agregar('+')">+</button>
+        
+        <button onclick="agregar('4')">4</button>
+        <button onclick="agregar('5')">5</button>
+        <button onclick="agregar('6')">6</button>
+        <button onclick="agregar('-')">-</button>
+        
+        <button onclick="agregar('1')">1</button>
+        <button onclick="agregar('2')">2</button>
+        <button onclick="agregar('3')">3</button>
+        <button onclick="agregar('*')">*</button>
+        
+        <button onclick="agregar('0')">0</button>
+        <button onclick="agregar('.')">.</button>
+        <button onclick="calcular()">=</button>
+        <button onclick="agregar('/')">/</button>
+        
+        <button style="grid-column: span 2;" onclick="limpiar()">Limpiar</button>
+        <button style="grid-column: span 2;" onclick="borrarUltimo()">Borrar</button>
+    </div>
+</div>
+
+<script>
+const USUARIO_CORRECTO = "maynas";
+const CONTRASENA_CORRECTA = "consulta";
+
+function verificarAcceso() {
+    let usuario = document.getElementById("usuario").value;
+    let contrasena = document.getElementById("contrasena").value;
+    let mensajeError = document.getElementById("error");
+    let login = document.getElementById("login");
+    let calculadora = document.getElementById("contenido-principal");
+
+    if(usuario === USUARIO_CORRECTO && contrasena === CONTRASENA_CORRECTA) {
+        login.style.display = "none";
+        calculadora.style.display = "block";
+        mensajeError.textContent = "";
+    } else {
+        mensajeError.textContent = "Usuario o contraseña incorrectos";
+    }
+}
+
+function agregar(valor) {
+    document.getElementById("pantalla").value += valor;
+}
+
+function limpiar() {
+    document.getElementById("pantalla").value = "";
+}
+
+function calcular() {
+    try {
+        document.getElementById("pantalla").value = eval(document.getElementById("pantalla").value);
+    } catch {
+        document.getElementById("pantalla").value = "Error";
+    }
+}
+
+function borrarUltimo() {
+    let valor = document.getElementById("pantalla").value;
+    document.getElementById("pantalla").value = valor.substring(0, valor.length - 1);
+}
+</script>
+
 </body>
 </html>
